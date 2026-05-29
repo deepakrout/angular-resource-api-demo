@@ -1,0 +1,31 @@
+<div class="container">
+  <h2>Posts</h2>
+
+  <div class="filters">
+    <button (click)="filterByUser(undefined)">All Users</button>
+    @for (uid of [1, 2, 3]; track uid) {
+      <button (click)="filterByUser(uid)">User {{ uid }}</button>
+    }
+  </div>
+
+  @if (isLoading()) {
+    <div class="skeleton-list">
+      @for (item of [1,2,3,4,5]; track item) {
+        <div class="skeleton-card"></div>
+      }
+    </div>
+  } @else if (error()) {
+    <div class="error-state">
+      <p>Something went wrong. <button (click)="retry()">Retry</button></p>
+    </div>
+  } @else {
+    <ul class="post-list">
+      @for (post of posts(); track post.id) {
+        <li class="post-card">
+          <h3>{{ post.title }}</h3>
+          <p>{{ post.body }}</p>
+        </li>
+      }
+    </ul>
+  }
+</div>

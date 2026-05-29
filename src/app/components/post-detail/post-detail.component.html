@@ -1,0 +1,21 @@
+<div class="container">
+  <h2>Post Detail (rxResource)</h2>
+
+  <div class="navigation">
+    <button (click)="prevPost()" [disabled]="postId() === 1">← Prev</button>
+    <span>Post #{{ postId() }}</span>
+    <button (click)="nextPost()">Next →</button>
+  </div>
+
+  @if (isLoading()) {
+    <div class="skeleton-card tall"></div>
+  } @else if (error()) {
+    <p class="error">Failed to load post.</p>
+  } @else if (post(); as p) {
+    <div class="post-card">
+      <h3>{{ p.title }}</h3>
+      <p>{{ p.body }}</p>
+      <small>User ID: {{ p.userId }}</small>
+    </div>
+  }
+</div>
